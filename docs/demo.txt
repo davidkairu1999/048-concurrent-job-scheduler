@@ -1,0 +1,8 @@
+$ make demo
+build/job-scheduler --demo
+SCHEDULER	workers=2	capacity=4
+JOB	low	priority=1	op=SUM	state=SUCCEEDED	value=55	dispatch=4	error=0
+JOB	high	priority=9	op=XOR	state=SUCCEEDED	value=0	dispatch=1	error=0
+JOB	fail	priority=5	op=FAIL	state=FAILED	value=0	dispatch=3	error=1
+JOB	fifo	priority=9	op=SUM	state=SUCCEEDED	value=15	dispatch=2	error=0
+SUMMARY	accepted=4	succeeded=3	failed=1

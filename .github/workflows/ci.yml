@@ -1,0 +1,36 @@
+name: C17 verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler and runtime
+        run: |
+          clang --version
+          python3 --version
+      - name: Normal and debug builds
+        run: make all debug
+      - name: Unit and executable integration tests
+        run: make test
+      - name: AddressSanitizer
+        run: make asan
+      - name: UndefinedBehaviorSanitizer
+        run: make ubsan
+      - name: ThreadSanitizer with explicit runtime probe
+        run: make tsan
+      - name: Measured line and branch coverage
+        run: make coverage
+      - name: Actual synthetic demonstration
+        run: make demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-linux
+          path: |
+            build/coverage/report.txt
+            build/tsan/result.json
+            build/tsan/output.txt

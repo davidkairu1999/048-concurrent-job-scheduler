@@ -1,0 +1,69 @@
+{
+  "project": "048",
+  "date": "2026-12-02",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "platform": "Darwin arm64",
+  "python": "Python 3.10.11",
+  "unit_cases": 12,
+  "unit_assertions": 19586,
+  "stress_repetitions": 30,
+  "stress_jobs_per_repetition": 64,
+  "integration_tests": 17,
+  "checks": {
+    "normal": "PASS",
+    "debug": "PASS",
+    "test": "PASS",
+    "asan": "PASS",
+    "ubsan": "PASS",
+    "tsan": "PASS",
+    "coverage": "PASS",
+    "demo": "PASS",
+    "static_analysis": "PASS"
+  },
+  "coverage": {
+    "branches": {
+      "count": 396,
+      "covered": 345,
+      "notcovered": 51,
+      "percent": 87.12121212121212
+    },
+    "functions": {
+      "count": 23,
+      "covered": 23,
+      "percent": 100
+    },
+    "instantiations": {
+      "count": 25,
+      "covered": 25,
+      "percent": 100
+    },
+    "lines": {
+      "count": 379,
+      "covered": 359,
+      "percent": 94.72295514511873
+    },
+    "mcdc": {
+      "count": 0,
+      "covered": 0,
+      "notcovered": 0,
+      "percent": 0
+    },
+    "regions": {
+      "count": 605,
+      "covered": 568,
+      "notcovered": 37,
+      "percent": 93.88429752066115
+    }
+  },
+  "audit": "Not applicable: no third-party C runtime dependencies; no vulnerability-audit result claimed.",
+  "tsan": {
+    "status": "pass",
+    "stage": "full suite",
+    "reason": ""
+  },
+  "learning": {
+    "documentationReviewed": false,
+    "personalWalkthrough": false,
+    "independentChange": false
+  }
+}
